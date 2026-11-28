@@ -1,0 +1,15 @@
+{
+  "raw_collision_rows": 291813,
+  "exact_duplicates_removed": 0,
+  "unknown_injury_records": 0,
+  "raw_weather_rows": 1096,
+  "prcp_quality_flagged_rows": 0,
+  "snow_quality_flagged_rows": 0,
+  "days_by_weather": {
+    "Dry": 608,
+    "Precipitation \u22651 mm": 278,
+    "Trace or under 1 mm": 154,
+    "Snowfall": 56
+  },
+  "missing_weather_dates": 0
+}
