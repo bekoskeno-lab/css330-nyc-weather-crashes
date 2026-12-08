@@ -16,6 +16,7 @@ Use Python 3.11 or later. Run these commands from this directory.
 python -m pip install -r requirements.txt
 python analyze.py
 python make_report.py
+python show_results.py
 ```
 
 The archive includes the raw API extracts used in the report. To fetch a fresh snapshot, run `python fetch_data.py` before the analysis. The collision source can revise historical records. Use the included snapshot to reproduce the report numbers.
@@ -57,8 +58,13 @@ The join covers 1,096 dates and 291,813 collision records. Daily means were 270.
 | `adjusted_effects.csv` | Model differences, intervals, number of days, and sensitivity runs. |
 | `quality_audit.json` | Observed row counts, duplicates, unknown injury status, weather flags and weather group counts. |
 
-## Tableau dashboard
+## Presentation and Tableau dashboard
 
-Open `CSS330 NYC Road Crashes.twbx` in Tableau. Its embedded data come from `daily_citywide.csv`. The bar chart shows mean reported crashes per day by weather group. The year, weekday and weather filters apply to both the chart and the selected-day count. The default selection has 886 dry or wet days with no recorded snowfall. Clear Sunday to see the selection fall to 765, and select it again to restore the default.
+- [Presentation slides (PDF)](CSS330%20NYC%20Weather%20and%20Crashes%20-%20Presentation.pdf)
+- [Final Tableau workbook](CSS330%20NYC%20Road%20Crashes%20-%20Final%20Overview.twbx)
+- [Final report (PDF)](NYC%20Wet%20Days%20and%20Road%20Crashes%20-%20Final%20Report.pdf)
+- [Results tables](Results%20Tables.md)
 
-The adjusted model uses 627 dates in calendar groups that contain both wet and dry days. Model results and sensitivity checks are in the report and `adjusted_effects.csv`.
+Open the Final Overview workbook in Tableau. The first dashboard compares daily crash distributions with a box plot and shows monthly trends and weekday averages. Its initial selection contains 608 dry and 278 wet days. Filter by year, weekday or weather group. The second dashboard shows precomputed adjusted estimates with 95% intervals for the primary comparison and five sensitivity checks.
+
+On Windows, open this repository folder in VS Code, run `py -m venv .venv` and `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` once, then press **Ctrl+Shift+B** to rebuild the analysis, report and six tables.
